@@ -1,4 +1,3 @@
-#include "core/bat_HAL.h"
 #include "core/powerSave.h"
 #include "core/utils.h"
 #include "hal/bright/bright.h"
@@ -67,3 +66,4 @@ void InputHandler(void) {
 void powerOff() {}
 
 void checkReboot() {}
+
