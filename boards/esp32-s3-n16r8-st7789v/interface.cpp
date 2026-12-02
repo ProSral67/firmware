@@ -72,14 +72,15 @@ void InputHandler(void) {
         gpio_pullup_en((gpio_num_t)pins[i]);
         if (digitalRead(pins[i]) == LOW) {
             if (!downSince[i]) downSince[i] = millis();
-            else if (millis() - downSince[i] >= 35 && !fired[i]) {
+            else if (millis() - downSince[i] >= 40 && !fired[i]) {
                 fired[i] = true;
+                if (wakeUpScreen()) return;
                 AnyKeyPress = true;
                 if (i == 0) SelPress = true;
-                if (i == 1) PrevPress = true;
-                if (i == 2) NextPress = true;
-                if (i == 3) PrevPagePress = true;
-                if (i == 4) NextPagePress = true;
+                if (i == 1) { UpPress = true; PrevPress = true; }
+                if (i == 2) { DownPress = true; NextPress = true; }
+                if (i == 3) { PrevPagePress = true; PrevPress = true; }
+                if (i == 4) { NextPagePress = true; NextPress = true; }
                 if (i == 5) EscPress = true;
             }
         } else {
@@ -88,6 +89,7 @@ void InputHandler(void) {
         }
     }
 }
+
 
 
 void powerOff() {}
