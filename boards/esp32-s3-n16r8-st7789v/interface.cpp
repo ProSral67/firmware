@@ -28,7 +28,7 @@ static DeviceButtons buttonsCfg() {
 
 void _setup_gpio() {
     bruceConfigPins.irTx = 12;
-    bruceConfigPins.irRx = -1;
+    bruceConfigPins.irRx = 13;
     bruceConfigPins.rfTx = -1;
     bruceConfigPins.rfRx = -1;
     bruceConfigPins.rotation = 1;
@@ -60,6 +60,10 @@ void _setBrightness(uint8_t brightval) {
 }
 
 void InputHandler(void) {
+    static uint32_t t = 0;
+    if (millis() - t < 25) return;
+    t = millis();
+    gpio_pullup_en((gpio_num_t)SEL_BTN);
     hal_buttons_poll_5(buttonsCfg());
 }
 
