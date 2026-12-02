@@ -20,7 +20,11 @@
 #endif
 #ifndef R_BTN
 #define R_BTN 10
-#endif
+#endif 
+#ifndef ESC_BTN
+#define ESC_BTN 14
+#endif 
+
 
 static DeviceButtons buttonsCfg() {
     return DeviceButtons{L_BTN, R_BTN, UP_BTN, DW_BTN, SEL_BTN};
@@ -64,6 +68,8 @@ void InputHandler(void) {
     if (millis() - t < 25) return;
     t = millis();
     gpio_pullup_en((gpio_num_t)SEL_BTN);
+    hal_buttons_poll_5(buttonsCfg());
+    gpio_pullup_en((gpio_num_t)14); if (!digitalRead(14)) EscPress = AnyKeyPress = true;
     hal_buttons_poll_5(buttonsCfg());
 }
 
