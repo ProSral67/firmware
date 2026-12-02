@@ -65,10 +65,17 @@ void _setBrightness(uint8_t brightval) {
 
 void InputHandler(void) {
     static uint32_t t = 0;
-    if (millis() - t < 25) return;
+    static bool escHeld = false;
+    if (millis() - t < 40) return;
     t = millis();
-    gpio_pullup_en((gpio_num_t)SEL_BTN);
-    gpio_pullup_en((gpio_num_t)14); if (!digitalRead(14)) EscPress = AnyKeyPress = true;
+
+    int pins[] = {SEL_BTN, UP_BTN, DW_BTN, L_BTN, R_BTN, 14};
+    for (int p : pins) gpio_pullup_en((gpio_num_t)p);
+
+    bool escNow = !digitalRead(14);
+    if (escNow && !escHeld) EscPress = AnyKeyPress = true;
+    escHeld = escNow;
+
     hal_buttons_poll_5(buttonsCfg());
 }
 
