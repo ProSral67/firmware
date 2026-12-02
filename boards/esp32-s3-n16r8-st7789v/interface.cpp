@@ -27,7 +27,7 @@ static DeviceButtons buttonsCfg() {
 }
 
 void _setup_gpio() {
-    bruceConfigPins.irTx = -1;
+    bruceConfigPins.irTx = 12;
     bruceConfigPins.irRx = -1;
     bruceConfigPins.rfTx = -1;
     bruceConfigPins.rfRx = -1;
