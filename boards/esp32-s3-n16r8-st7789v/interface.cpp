@@ -68,10 +68,10 @@ void InputHandler(void) {
     if (millis() - t < 25) return;
     t = millis();
     gpio_pullup_en((gpio_num_t)SEL_BTN);
-    hal_buttons_poll_5(buttonsCfg());
     gpio_pullup_en((gpio_num_t)14); if (!digitalRead(14)) EscPress = AnyKeyPress = true;
     hal_buttons_poll_5(buttonsCfg());
 }
+
 
 void powerOff() {}
 
