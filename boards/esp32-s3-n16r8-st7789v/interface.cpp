@@ -64,19 +64,29 @@ void _setBrightness(uint8_t brightval) {
 }
 
 void InputHandler(void) {
-    static uint32_t t = 0;
-    static bool escHeld = false;
-    if (millis() - t < 40) return;
-    t = millis();
+    static const int pins[6] = {SEL_BTN, UP_BTN, DW_BTN, L_BTN, R_BTN, 14};
+    static uint32_t downSince[6] = {0};
+    static bool fired[6] = {false};
 
-    int pins[] = {SEL_BTN, UP_BTN, DW_BTN, L_BTN, R_BTN, 14};
-    for (int p : pins) gpio_pullup_en((gpio_num_t)p);
-
-    bool escNow = !digitalRead(14);
-    if (escNow && !escHeld) EscPress = AnyKeyPress = true;
-    escHeld = escNow;
-
-    hal_buttons_poll_5(buttonsCfg());
+    for (int i = 0; i < 6; i++) {
+        gpio_pullup_en((gpio_num_t)pins[i]);
+        if (digitalRead(pins[i]) == LOW) {
+            if (!downSince[i]) downSince[i] = millis();
+            else if (millis() - downSince[i] >= 35 && !fired[i]) {
+                fired[i] = true;
+                AnyKeyPress = true;
+                if (i == 0) SelPress = true;
+                if (i == 1) PrevPress = true;
+                if (i == 2) NextPress = true;
+                if (i == 3) PrevPagePress = true;
+                if (i == 4) NextPagePress = true;
+                if (i == 5) EscPress = true;
+            }
+        } else {
+            downSince[i] = 0;
+            fired[i] = false;
+        }
+    }
 }
 
 
