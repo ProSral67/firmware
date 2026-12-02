@@ -7,19 +7,19 @@
 #include <interface.h>
 
 #ifndef SEL_BTN
-#define SEL_BTN 18
+#define SEL_BTN 17
 #endif
 #ifndef UP_BTN
-#define UP_BTN 8
+#define UP_BTN 18
 #endif
 #ifndef DW_BTN
-#define DW_BTN 1
+#define DW_BTN 8
 #endif
 #ifndef L_BTN
-#define L_BTN 2
+#define L_BTN 9
 #endif
 #ifndef R_BTN
-#define R_BTN 9
+#define R_BTN 10
 #endif
 
 static DeviceButtons buttonsCfg() {
