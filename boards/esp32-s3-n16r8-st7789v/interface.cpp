@@ -10,7 +10,7 @@
 #define SEL_BTN 17
 #endif
 #ifndef UP_BTN
-#define UP_BTN 18
+#define UP_BTN 11
 #endif
 #ifndef DW_BTN
 #define DW_BTN 8
