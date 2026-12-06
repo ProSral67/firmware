@@ -55,8 +55,6 @@ void _setup_gpio() {
 }
 
 void _post_setup_gpio() {
-    bruceConfig.irTx = 12;
-    bruceConfig.irRx = 13;
     hal_bright_attach(TFT_BL);
     hal_bright_set(TFT_BL, 100);
 }
