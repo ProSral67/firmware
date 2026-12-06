@@ -33,8 +33,8 @@ static DeviceButtons buttonsCfg() {
 void _setup_gpio() {
     bruceConfigPins.irTx = 12;
     bruceConfigPins.irRx = 13;
-    bruceConfigPins.rfTx = -1;
-    bruceConfigPins.rfRx = -1;
+    bruceConfigPins.rfTx =12;
+    bruceConfigPins.rfRx = 13;
     bruceConfigPins.rotation = 1;
     bruceConfigPins.i2c_bus = {(gpio_num_t)-1, (gpio_num_t)-1};
     bruceConfigPins.uart_bus = {(gpio_num_t)-1, (gpio_num_t)-1};
